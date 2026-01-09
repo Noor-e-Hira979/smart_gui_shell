@@ -1,0 +1,40 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <title>Intelligent Web Shell</title>
+    <link rel="stylesheet" href="{{ url_for('static', filename='style.css') }}">
+    <script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
+</head>
+<body>
+
+<div class="shell">
+    <div class="header">🧠 Intelligent Web Shell</div>
+
+    <div id="terminal"></div>
+
+    <div class="input-area">
+        <span class="prompt">&gt;</span>
+        <input id="command" autocomplete="off" autofocus placeholder="Type a command..." />
+    </div>
+
+    <ul id="suggestions"></ul>
+
+    <div class="controls">
+        <button onclick="clearTerminal()">Clear</button>
+        <button onclick="openAnalytics()">Analytics</button>
+        <button id="safeBtn" class="safe-off" onclick="toggleSafeMode()">Safe Mode OFF</button>
+    </div>
+</div>
+
+<!-- ANALYTICS MODAL -->
+<div id="analyticsModal" class="modal">
+    <div class="modal-content">
+        <h3>📊 Command Usage Analytics</h3>
+        <canvas id="chart"></canvas>
+        <button onclick="closeAnalytics()">Close</button>
+    </div>
+</div>
+
+<script src="{{ url_for('static', filename='script.js') }}"></script>
+</body>
+</html>
